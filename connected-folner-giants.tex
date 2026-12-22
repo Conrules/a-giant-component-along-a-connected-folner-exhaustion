@@ -1,0 +1,1520 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{enumitem}
+\setlist[itemize]{topsep=4pt plus 1pt minus 1pt,parsep=0pt,partopsep=1pt,itemsep=3pt plus 1pt minus 1pt}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace}
+\usepackage{xcolor,tikz}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+\definecolor{teal}{RGB}{24,83,100}
+
+\AddToHook{cmd/section/before}{\par\Needspace{8\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\begin{document}
+
+\paperheading{A Giant Component along a Connected F{\o}lner Exhaustion}{A Giant Component along a Connected F{\o}lner Exhaustion}
+
+\paperabstract{Nekrashevych and Pete asked whether, in supercritical percolation on an
+amenable transitive graph, one can choose a connected F{\o}lner exhaustion along which a
+single component contains almost all the vertices of the infinite cluster in each set. We
+answer this question affirmatively for Bernoulli site and bond percolation. For each
+model, a single deterministic exhaustion works almost surely for all strictly
+supercritical parameters. We also prove the result for invariant summable bond rates with
+connected support on graphs of superlinear growth. We prove an isoperimetric inequality
+inside suitably chosen F{\o}lner sets and use it to estimate how likely two families of
+large clusters are to merge. We further express the jump of the percolation probability at
+criticality in terms of connection probabilities in finite graphs.}{percolation, amenable
+transitive graph, F{\o}lner exhaustion, giant component, critical probability}
+
+\section{Introduction}\label{sec:intro}
+
+Let $G=(V,E)$ be an infinite connected locally finite vertex-transitive graph, and fix
+$o\in V$. For a finite set $A\subseteq V$, let $\partial_G A$ be the set of edges of $G$
+with exactly one end in $A$. We say that $G$ is \emph{amenable} if the infimum of
+$\frac{|\partial_G A|}{|A|}$ over all nonempty finite sets $A$ is zero. A \emph{connected
+F{\o}lner exhaustion} of $G$ is an increasing sequence of finite sets $F_n$ with union $V$
+such that each $G[F_n]$ is connected and $\frac{|\partial_G F_n|}{|F_n|}\to0$.
+
+Consider Bernoulli site or bond percolation on $G$. At a fixed supercritical parameter,
+there is almost surely a unique infinite cluster if $G$ is amenable. Two vertices of this
+cluster in a finite set $F$ may be joined only by open paths leaving $F$. Thus the
+intersection of the infinite cluster with $F$ may have many components. Nekrashevych and
+Pete~\cite[Question~1.3]{NekrashevychPete} asked whether one can choose a connected
+F{\o}lner exhaustion along which one of these components contains asymptotically all the
+vertices of the intersection. Their formulation in \cite[Section~4]{NekrashevychPete}
+concerns site percolation.
+
+We consider the following three models in a common notation. In ordinary site or bond
+percolation, assign to each vertex or edge, respectively, an independent Poisson process
+of rate one. A site or bond is open at time $t$ if its process has had an arrival by time
+$t$. Thus the retention probability is $p=1-e^{-t}$. In the long-range bond model, let
+$J(x,y)=J(y,x)\geq0$ for $x,y\in V$, where $J(x,x)=0$ and $\sum_{y\in V}J(o,y)<\infty$.
+Suppose that $J$ is invariant under a transitive group of automorphisms of $G$ and that
+the pairs of positive rate form a connected graph on $V$. Assign to each such pair
+$\{x,y\}$ an independent Poisson process of rate $J(x,y)$. The bond $\{x,y\}$ is open at
+time $t$ with probability $1-e^{-tJ(x,y)}$.
+
+Let $I_t$ be the union of the vertex sets of all infinite open clusters at time $t$. Put
+$\theta(t)=\mathbb P(o\in I_t)$ and $t_c=\inf\{t\geq0:\theta(t)>0\}$, with
+$\inf\varnothing=\infty$. In the ordinary models put $p_c=1-e^{-t_c}$, where
+$e^{-\infty}=0$. Given a finite $F\subseteq V$, let $c_1(F,t)\geq c_2(F,t)$ be the orders
+of the two largest components of the open graph induced by $F\cap I_t$. We put the order
+of a missing component equal to zero. Throughout the paper, $B_G(x,r)$ denotes the ball of
+radius $r$ about $x$ in $G$.
+
+\Needspace{7\baselineskip}
+\begin{theorem}\label{th:main}
+Let $G$ be amenable. Consider ordinary Bernoulli site or bond percolation on $G$, or the
+long-range bond model defined above. In the latter case suppose that
+$\lim_{r\to\infty}\frac{|B_G(o,r)|}{r}=\infty$. There is a deterministic connected
+F{\o}lner exhaustion $(F_n)$ of $G$ such that, almost surely, for every $t_c<t<\infty$,
+\begin{equation}\label{eq:limits}
+ \frac{|F_n\cap I_t|}{|F_n|}\longrightarrow\theta(t),\qquad
+ \frac{c_1(F_n,t)}{|F_n|}\longrightarrow\theta(t),\qquad
+ \frac{c_2(F_n,t)}{c_1(F_n,t)}\longrightarrow0.
+\end{equation}
+\end{theorem}
+
+The last ratio is defined for all sufficiently large $n$ since $\theta(t)>0$. For ordinary
+percolation this gives the assertion for every $p_c<p<1$. At $p=1$ the assertion follows
+from the connectivity of $G[F_n]$. The conclusion also holds if we use all edges of
+$G[F_n\cap I_t]$ in the ordinary models. Indeed, adding edges cannot decrease the order of
+the largest component, and the total order of all the others is at most $|F_n\cap
+I_t|-c_1(F_n,t)$.
+
+We may assume throughout the proof that $G$ has superlinear growth. To see this for the
+ordinary models, suppose that $\frac{|B_G(o,r)|}{r}$ is bounded along a sequence of radii
+tending to infinity. Then infinitely many spheres about $o$ have bounded size, by
+averaging their sizes up to these radii. For $p<1$, the probability that all sites on such
+a sphere are closed is bounded away from zero. The same holds for the event that all bonds
+from the sphere to the next one are closed, since $G$ has bounded degree. Taking spheres
+at distances at least two apart gives independent events, each of which prevents $o$ from
+belonging to an infinite cluster. Thus $p_c=1$. A deterministic connected F{\o}lner
+exhaustion exists in this case as well. Indeed, the balls bounded by these spheres have
+boundary of bounded size and their orders tend to infinity.
+
+\subsection{The idea of the proof}\label{sec:idea}
+
+For long-range percolation on transitive graphs of polynomial growth of degree $d$, Moreno
+Alonso and Komj\'athy~\cite[Theorems~1.7 and~1.8 and Corollary~1.10]{MorenoKomjathy}
+obtained a law of large numbers along the full sequence of balls. They considered
+automorphism-invariant kernels satisfying $J(x,y)\geq c\,d_G(x,y)^{-d\alpha}$ at large
+distances, where $c>0$ and $1<\alpha<2$. In their setting, the proportions of a ball
+occupied by its two largest open clusters converge in probability to $\theta(t)$ and zero,
+respectively, for $t>t_c$.
+
+In our problem we may choose the sets in the exhaustion. We choose a finite set $W$ with
+$\frac{|\partial_G W|}{|W|}$ small such that, in a suitable graph $H$ on $V$, every
+partition of $W$ into two sets of size at least $s$ has at least $c\sqrt{s}$ edges between
+them. We allow paths to use vertices in a fixed enlargement $F$ of $W$, but count only the
+vertices of $W$. This distinction allows us to use uniqueness of the infinite cluster to
+start the argument inside $F$ and the cut bound inside $W$ to join large clusters.
+
+We adapt the exterior exploration of Diskin et al.~\cite[Sections~4 and~5]{DiskinEtAl} and
+M\"onch~\cite[Lemma~3.1 and Proposition~4.1]{Monch}. Write $N=|W|$. We first mark vertices
+independently and use the marked vertices outside a cluster as targets. This gives an
+estimate for the probability that a cluster has intermediate size. Applying the estimate
+at successive times, we obtain clusters containing at least $N^{0.52}$ vertices of $W$
+each. There are at most $N^{0.48}$ such clusters. We can now use one family of these
+clusters as targets for another family. We specify two families of large clusters by
+choosing one vertex of $W$ in each cluster. For any two fixed sets of representatives and
+any fixed $\eta>0$, the probability that they represent two such families, each containing
+at least $\eta N$ vertices of $W$, which remain separate is at most $\exp(-N^{0.5-o(1)})$.
+There are at most $(N+1)^{2N^{0.48}}$ pairs of sets of representatives, so the union bound
+suffices.
+
+For site percolation, opening one vertex may join several clusters at once. We represent
+each site by a single hyperedge. When joining a set to an explored cluster, we use
+independent Poisson processes indexed by the vertices of each hyperedge. Their
+superposition is the joining process of that hyperedge. This allows us to examine a
+hyperedge more than once without using the same information twice.
+
+In \textbf{Section~\ref{sec:critical}} we consider the two largest components of the
+entire open graph in $F_n$. We characterize the condition $\theta(t_c)=0$ by uniform
+convergence of their normalized orders and give a formula for $\theta(t_c)^2$ using only
+two-point connection probabilities in finite graphs. The proof of
+\textbf{Theorem~\ref{th:main}} does not require any assumption on $\theta(t_c)$.
+
+\section{Finite Sets with Large Internal Cuts}\label{sec:cores}
+
+\subsection{A transitive graph with rates bounded away from zero}\label{sec:rates}
+
+For ordinary site or bond percolation, put $H=G$ and $a=1$.
+In the long-range model, let $\Gamma$ be the transitive group
+of automorphisms of $G$ preserving $J$. For each neighbor $v$
+of $o$ in $G$, choose a finite path from $o$ to $v$ consisting
+of pairs of positive rate. Such a path exists since the support
+of $J$ is connected. Let $H$ be the graph on $V$ whose edges
+are all the translates under $\Gamma$ of the pairs on the
+chosen paths. Since there are only finitely many pairs before
+taking translates, their rates have a positive minimum $a$.
+
+Choose an integer $L\geq 1$ bounding both the lengths of the
+chosen paths and the $G$-distances between the ends of their
+edges. The ends of every edge of $H$ are at $G$-distance at
+most $L$. Conversely, by transitivity, the ends of every edge
+of $G$ are joined by a path of length at most $L$ in $H$.
+Thus $H$ is connected, locally finite and transitive. In all
+three models we have
+\begin{equation}\label{eq:distance}
+ L^{-1}d_G\leq d_H\leq Ld_G,
+\end{equation}
+where we take $L=1$ in the ordinary models.
+
+It follows that $|\partial_G A|$ and $|\partial_H A|$ are
+within constant factors of each other for every finite $A$.
+Indeed, for each edge of $\partial_G A$ choose a path of
+length at most $L$ in $H$ joining its ends. Each path uses
+an edge of $\partial_H A$. For any fixed edge of $\partial_H A$,
+both ends of each edge giving rise to a path through it lie
+in a fixed $H$-ball of radius $L$ about one of its ends.
+By transitivity the size of this ball is bounded independently
+of the edge. This proves one inequality, and interchanging
+$G$ and $H$ proves the other. In particular, $H$ is amenable.
+Also $B_G(o,r)\subseteq B_H(o,Lr)$, so $H$ has superlinear
+growth.
+
+By a result of Tessera and Tointon~\cite[Theorem~1.12(ii)]{TesseraTointon}
+with dimension parameter one, the volumes of balls in $H$
+have a quadratic lower bound. Applying their isoperimetric
+inequality~\cite[Theorem~7.1]{TesseraTointon} with dimension two, we obtain
+a constant $c_0>0$ such that
+\begin{equation}\label{eq:boundary}
+ |\partial_H A|\geq c_0\sqrt{|A|}\qquad(0<|A|<\infty).
+\end{equation}
+Here we use the fact that each vertex in the external vertex
+boundary of $A$ is incident with a distinct edge of
+$\partial_H A$.
+
+\subsection{Choosing the cores}\label{sec:minimizers}
+
+Fix $0<d_0<c_0$. For each positive integer $n$, choose a set
+$W$ minimizing
+\[
+ \Psi(A)=\frac{|\partial_H A|-d_0\sqrt{|A|}}{|A|}
+\]
+over all nonempty sets $A$ of at most $n$ vertices. We call
+$W$ a \emph{core} and put $N=|W|$. A minimum exists since the
+bounded degree of $H$ allows only finitely many pairs
+$(|A|,|\partial_H A|)$ for a given $n$. By \eqref{eq:boundary},
+\[
+ \frac{c_0-d_0}{\sqrt{|A|}}\leq \Psi(A)
+ \leq \frac{|\partial_H A|}{|A|}.
+\]
+The upper bound and amenability imply that $\Psi(W)\to0$
+as $n\to\infty$. The lower bound then gives $N\to\infty$.
+Consequently $\frac{|\partial_H W|}{N}=\Psi(W)+\frac{d_0}{\sqrt N}\to0$.
+
+The choice of $\Psi$ also gives a lower bound on the size
+of every cut in $H[W]$. Let $A,B$ be nonempty sets partitioning
+$W$, and let $e_H(A,B)$ count the edges of $H$ joining them.
+By minimality, $|A|\Psi(A)+|B|\Psi(B)\geq N\Psi(W)$. Since
+$|\partial_H A|+|\partial_H B|=|\partial_H W|+2e_H(A,B)$,
+we obtain
+\begin{equation}\label{eq:cuts}
+ 2e_H(A,B)\geq d_0\bigl(\sqrt{|A|}+\sqrt{|B|}-\sqrt N\bigr)
+ \geq d_0(2-\sqrt2)\sqrt{\min\{|A|,|B|\}}.
+\end{equation}
+Indeed, if $|A|\leq |B|$, then
+$\sqrt N-\sqrt{|B|}=\frac{|A|}{\sqrt N+\sqrt{|B|}}
+\leq(\sqrt2-1)\sqrt{|A|}$. In particular $H[W]$ is connected.
+Put $c=\frac{d_0(2-\sqrt2)}{2}$.
+
+For $R\geq L$, let $F=W^{+R}=\{v\in V:d_G(v,W)\leq R\}$.
+The graph $G[F]$ is connected. In fact, by \eqref{eq:distance},
+we may replace every edge of $H[W]$ by a $G$-path of length
+at most $L$ in $F$, and every vertex of $F$ has a path to
+$W$ in $G[F]$. For each fixed $R$,
+\begin{equation}\label{eq:enlargement}
+ |F\setminus W|=o(N),\qquad |\partial_G F|=o(N).
+\end{equation}
+To see this, recall that $|\partial_G W|=o(N)$.
+Every vertex of $F\setminus W$ is within $G$-distance $R$
+of an endpoint of an edge of $\partial_G W$. This gives
+the first estimate. The second follows since each edge of
+$\partial_G F$ has its inner endpoint in $F\setminus W$.
+We keep $R$ fixed as $N$ tends to infinity and vary it only
+in the final choice of the exhaustion.
+
+\subsection{Density and uniqueness of the infinite cluster}\label{sec:uniqueness}
+
+Fix a finite time $t\geq0$. We shall apply the following lemma both to membership in an
+infinite cluster and to membership in a cluster of order at least $k$.
+
+\Needspace{5\baselineskip}
+\begin{lemma}\label{lem:variance}
+Let $E_o$ be an event in the percolation configuration at time $t$. For each $x\in V$, let
+$E_x$ be a translate of $E_o$ by an automorphism preserving the law and taking $o$ to $x$.
+Then
+\[
+ \frac{1}{|A|}\sum_{x\in A}\mathbf 1_{E_x}
+ \longrightarrow\mathbb P(E_o)\quad\text{in }L^2
+\]
+uniformly over deterministic finite sets $A$ as $|A|\to\infty$.
+\end{lemma}
+\begin{proof}
+Given $\varepsilon>0$, choose an event $B_o$ depending on finitely many coordinates with
+$\mathbb P(E_o\mathbin{\triangle} B_o)<\varepsilon$. This is possible since the events
+depending on finitely many coordinates generate the product $\sigma$-algebra. Take $r$
+large enough that all the sites or endpoints of pairs involved lie in $B_G(o,r)$. For each
+$x$ translate $B_o$ by the same automorphism as $E_o$ to obtain $B_x$. If $d_G(x,y)>2r$,
+then $B_x$ and $B_y$ are independent. Replacing $E_x,E_y$ by $B_x,B_y$ changes both
+$\mathbb P(E_x\cap E_y)$ and $\mathbb P(E_x)\mathbb P(E_y)$ by at most $2\varepsilon$.
+Hence $|\operatorname{Cov}(\mathbf 1_{E_x},\mathbf 1_{E_y})|\leq4\varepsilon$. At most
+$|A||B_G(o,2r)|$ ordered pairs in $A$ are at distance at most $2r$. Thus the average has
+variance at most $4\varepsilon+\frac{|B_G(o,2r)|}{|A|}$ and expectation $\mathbb P(E_o)$,
+as desired.
+\end{proof}
+
+Taking $E_o=\{o\in I_t\}$, we obtain, uniformly over $A$ as $|A|\to\infty$,
+\begin{equation}\label{eq:density}
+ \frac{|I_t\cap A|}{|A|}\longrightarrow\theta(t)
+ \quad\text{in }L^2.
+\end{equation}
+If $E_o$ is invariant under the transitive group preserving the law, the average in
+\textbf{Lemma~\ref{lem:variance}} is identically $\mathbf 1_{E_o}$. Thus $\mathbb P(E_o)$
+is zero or one, and the law is ergodic under this group.
+
+We now give the uniqueness argument of Burton and Keane~\cite{BurtonKeane} for all three
+models at time $t>0$. The open graph is locally finite almost
+surely. In the long-range model this follows from the upper
+bound $t\sum_y J(o,y)$ on the expected open degree at each
+vertex. By ergodicity the number of infinite clusters is
+constant almost surely. If this number is finite and at least
+two, some fixed finite $H$-ball meets two infinite clusters
+with positive probability. Open all sites in the ball in the
+site model, or all its internal $H$-edges in either bond model.
+This joins the two clusters. It creates no new infinite cluster,
+since the change involves only finitely many sites or edges
+of a locally finite graph. The resulting law is absolutely
+continuous with respect to the original law, as we have forced
+finitely many independent coordinates to be open, each with
+positive probability. This contradicts the constancy of the
+number of infinite clusters.
+
+Suppose there are infinitely many infinite clusters. Some
+fixed $H$-ball meets three of them with positive probability.
+After the same change, the ball is internally connected by
+open paths, and deleting it from its open cluster leaves at
+least three infinite components. Indeed, each of the three
+original clusters has an infinite component outside the ball
+by local finiteness, and the change adds no edges between
+vertices outside the ball. By absolute continuity the two
+properties of the ball hold together with positive probability
+in the original configuration.
+
+Let $A$ run through a F{\o}lner sequence in $G$. For all
+sufficiently large $A$, we can pack at least $\gamma |A|$
+disjoint translates of this ball in $A$, for some constant
+$\gamma>0$. In fact, if the $H$-radius is $r$, only $o(|A|)$
+vertices of $A$ have their $H$-ball of radius $r$ meeting the
+complement, by \eqref{eq:distance} and the boundary estimate used in
+\eqref{eq:enlargement}. Choose centers greedily, excluding at most
+$|B_H(o,2r)|$ further centers at each choice.
+
+In the open graph restricted to $A$, contract each of the
+chosen balls having the two properties above. For every open
+edge leaving $A$, attach a separate leaf at the image of
+its inner endpoint. Each contracted vertex separates at least
+three of the attached leaves from one another. Indeed, follow
+the three infinite components outside its ball to their first
+exits from $A$. Contracting the other balls cannot join two
+of these components, since each other ball is internally
+connected and disjoint from the deleted ball. In each component
+containing a contracted vertex take a spanning tree and then
+its minimal subtree containing the attached leaves. Every
+contracted vertex has degree at least three in this subtree.
+By the degree sum formula their number is at most the number
+of leaves, and hence at most the number of open edges leaving
+$A$ after summing over the components.
+
+By transitivity the expected number of contracted vertices
+is at least a positive constant times $|A|$. On the other
+hand, for fixed $r$ only $o(|A|)$ edges of $G$-length at most
+$r$ can leave $A$, since their inner endpoints lie in a fixed
+boundary layer and each has at most $|B_G(o,r)|$ possible
+outer endpoints. In the long-range model the expected number
+of remaining open edges leaving $A$, divided by $|A|$, is at
+most $t\sum_{y:\,d_G(o,y)>r}J(o,y)$. This tends to zero as
+$r\to\infty$, a contradiction. Thus there is at most one
+infinite cluster almost surely.
+
+Finally, $\theta$ is continuous on $(t_c,\infty)$. The event
+that $o$ belongs to an infinite cluster is the intersection,
+over increasing finite balls about $o$, of the events that
+$o$ has an open path leaving the ball. For a fixed ball the
+exit probability is continuous in $t$, since the total rate
+of all clocks needed up to the first exit is finite. Thus
+$\theta$ is an infimum of continuous functions and is upper
+semicontinuous. Since it is nondecreasing, it is right
+continuous. For left continuity, fix $t_c<s<t$. Almost surely
+$I_s$ is nonempty and lies in the unique infinite cluster at
+time $t$. On $\{o\in I_t\}$, some finite open path at time
+$t$ joins $o$ to $I_s$. Almost surely none of the countably
+many clocks rings at the fixed time $t$. Thus the path is
+already open at some time in $(s,t)$, and $o$ belongs to
+an infinite cluster at that time. This gives
+$\theta(t)=\lim_{u\uparrow t}\theta(u)$.
+
+\section{A Finite Hypergraph for Site and Bond Percolation}\label{sec:finite}
+
+\subsection{The representation of a site}\label{sec:sites}
+
+Fix a core $W$ and an enlargement $F=W^{+R}$. We represent
+each of the three models on $F$ by a finite hypergraph with
+vertex set $\mathcal V$. To each hyperedge $e$ assign an
+independent Poisson process of rate $w_e>0$. The hyperedge
+is open at time $s$ if its process has rung by time $s$.
+An open hyperedge connects all its vertices. When restricting
+the hypergraph to a subset of $\mathcal V$, we retain only
+the hyperedges contained in that subset.
+
+In either bond model put $\mathcal V=F$ and take each
+positive-rate pair in $F$ as a hyperedge of size two with
+its original rate. In the site model take one private vertex
+$v^*$ for each $v\in F$ and one further vertex
+$z_{vw}=z_{wv}$ for each edge $vw$ of $G[F]$. These vertices
+form $\mathcal V$. For each $v\in F$ take the single hyperedge
+\[
+ e_v=\{v^*\}\cup\{z_{vw}:vw\in E(G[F])\}
+\]
+of rate one. Thus opening the site $v$ is represented by
+opening $e_v$. For distinct $v,w$, the hyperedges $e_v,e_w$
+meet if and only if $vw\in E(G[F])$. It follows that $v^*$
+and $w^*$ are connected by open hyperedges if and only if
+$v$ and $w$ are joined by an open site path in $F$.
+
+In the site model we identify the vertices of $W$ with their
+private copies. In all three models the \emph{mass} of a set
+$D\subseteq\mathcal V$ is $\nu(D)=|D\cap W|$. Thus a path
+may use the enlargement, while only the original vertices of
+$W$ contribute to the mass. A closed site gives an isolated
+private vertex. This has no effect when we count clusters
+of mass at least two. See Figure~\ref{fig:sites}.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,
+    op/.style={circle,fill=teal!70!black,inner sep=2.3pt},
+    cl/.style={circle,draw=black,fill=white,inner sep=2.15pt,line width=.85pt},
+    sh/.style={rectangle,draw=black,fill=white,inner sep=2.15pt,line width=.8pt},
+    he/.style={draw=teal!70!black,rounded corners=8pt,line width=.9pt}]
+  \draw[teal!70!black,line width=1pt] (0,0)--(1.25,0);
+  \draw[black!50,line width=.8pt] (1.25,0)--(2.50,0);
+  \node[op] at (0,0) {};
+  \node[op] at (1.25,0) {};
+  \node[cl] at (2.50,0) {};
+  \node at (0,-.48) {$u$};
+  \node at (1.25,-.48) {$v$};
+  \node at (2.50,-.48) {$w$};
+  \draw[->,line width=.8pt] (3.05,0)--(3.95,0);
+  \draw[he,fill=teal!6] (4.45,-.31) rectangle (6.56,.31);
+  \draw[he] (5.88,-.49) rectangle (9.05,.49);
+  \draw[black!75,dashed,rounded corners=8pt,line width=.85pt]
+    (8.37,-.31) rectangle (10.48,.31);
+  \node[op] at (4.97,0) {};
+  \node[sh] at (6.22,0) {};
+  \node[op] at (7.465,0) {};
+  \node[sh] at (8.71,0) {};
+  \node[cl] at (9.96,0) {};
+  \node at (4.97,-.80) {$u^*$};
+  \node at (6.22,-.80) {$z_{uv}$};
+  \node at (7.465,-.80) {$v^*$};
+  \node at (8.71,-.80) {$z_{vw}$};
+  \node at (9.96,-.80) {$w^*$};
+  \node at (5.15,.68) {$e_u$};
+  \node at (7.465,.83) {$e_v$};
+  \node at (9.78,.68) {$e_w$};
+\end{tikzpicture}
+\caption{The sites $u,v$ are open and $w$ is closed. The
+solid outlines represent $e_u,e_v$ and the dashed outline
+represents $e_w$. The squares are shared vertices. Only
+private vertices corresponding to sites in $W$ contribute
+to the mass.}
+\label{fig:sites}
+\end{figure}
+
+\subsection{The auxiliary graph inside the core}\label{sec:links}
+
+In the bond models let $L_W=H[W]$. In the site model obtain
+$L_W$ from $G[W]$ by subdividing each edge $vw$ once, using
+$z_{vw}$ as the subdivision vertex. We call the edges of
+$L_W$ \emph{links}. To each link we assign a hyperedge
+containing both its ends, called its \emph{carrier}. In the
+bond models a link is its own carrier. In the site model
+the carrier of $v^*z_{vw}$ is $e_v$.
+
+Fix a constant $\Delta\geq 2$ bounding the maximum degree of
+$L_W$, the size of a hyperedge and the number of links with
+any one carrier. In the site model the degree of $G$ plus
+one suffices. In either bond model only the edges of $H[W]$
+are links, even when there are other bonds in $F$. Thus
+$\Delta$ can be chosen independently of $W$ and $R$. Every
+carrier has rate at least $a$.
+
+Let $D,K\subseteq\mathcal V$ be disjoint with
+$\nu(D),\nu(K)\geq s>0$. If a set $P$ of links separates
+$D\cap V(L_W)$ from $K\cap V(L_W)$ in $L_W$, then
+\begin{equation}\label{eq:separator}
+ |P|\geq c\sqrt{s}.
+\end{equation}
+Indeed, let $A$ consist of the vertices of $W$ reachable
+from $D\cap V(L_W)$ in $L_W-P$. Then $D\cap W\subseteq A$
+and $K\cap W\subseteq W\setminus A$. Each edge of $H[W]$
+from $A$ to $W\setminus A$ corresponds in $L_W$ to a path
+of one or two links, at least one of which belongs to $P$.
+These paths are edge-disjoint, so \eqref{eq:cuts} gives
+$|P|\geq e_H(A,W\setminus A)\geq c\sqrt{s}$.
+
+For each integer $1\leq b\leq N$ and each $x\in V(L_W)$,
+choose a tree in $L_W$ containing $x$ and at least $b$
+vertices of $W$, with at most $C_0b$ links. To see that
+this is possible, start with $x$ if $x\in W$, and otherwise
+with an endpoint of the edge subdivided by $x$. Since
+$H[W]$ is connected, we can grow a tree on $b$ vertices of
+$W$ from this vertex. Replace each of its edges by the
+corresponding path in $L_W$. If $x$ is still missing, add
+the link from $x$ to the starting vertex. This gives at most
+$2(b-1)+1$ links, so we may take $C_0=4$.
+
+For $x\in\mathcal V$, let $C_s(x)$ be its cluster in the finite hypergraph at time $s$.
+For $m\geq1$, put
+\[
+ \mathcal L_m(s)=\{x\in\mathcal V:\nu(C_s(x))\geq m\}.
+\]
+Fix $1\leq b\leq N$. At a base time $s_0$ we shall use the assumption that for
+every deterministic set $A\subseteq W$ of size $b$,
+\begin{equation}\label{eq:seed}
+ \mathbb P\bigl(A\cap\mathcal L_m(s_0)=\varnothing\bigr)
+ \leq\delta.
+\end{equation}
+This bound applies separately to each $A$. In particular,
+we may choose $A$ from the history of an exploration and
+test \eqref{eq:seed} in an independent copy of the base
+configuration. Indeed, conditional on the history, the set
+$A$ is fixed and the copy still has its original law.
+
+\section{Contacts with the Exterior}\label{sec:contacts}
+
+Fix $\bar t<\infty$. Let $s_0>0$, $0<u\leq 1$, $s_1=s_0+2u$ and
+$s_2=s_0+3u\leq\bar t$. Split each Poisson process at times
+$s_0,s_0+u,s_1,s_2$. We call the four independent fields of durations
+$s_0,u,u,u$ the \emph{base}, \emph{joining}, \emph{tree} and \emph{final}
+fields, respectively. The constants in this section and \textbf{Section~\ref{sec:applications}}
+may depend on $a,\Delta,c,\bar t$.
+
+For disjoint sets $D,X\subseteq\mathcal V$, let
+\begin{equation}\label{eq:contact}
+ M(D,X)=\sum_{e:\,e\cap D\neq\varnothing}w_e|e\cap X|.
+\end{equation}
+Since $|e|\leq\Delta$, the total rate of the hyperedges meeting both $D$ and
+$X$ lies between $\frac{M(D,X)}{\Delta}$ and $M(D,X)$. We count the incidences in $X$
+separately so that $M(D,X)$ is additive in $X$. In particular, if $X$ and $K$
+are disjoint subsets of $D^c=\mathcal V\setminus D$, then $M(D,K\cup X)-M(D,K)=M(D,X)$
+even when a hyperedge meets all three sets.
+
+We adapt the exterior exploration argument of Diskin et al.~\cite{DiskinEtAl} and
+M\"onch~\cite{Monch} to the finite hypergraph of \textbf{Section~\ref{sec:finite}}.
+
+\Needspace{14\baselineskip}
+\begin{lemma}[Exterior contacts]\label{lem:contact}
+Suppose that~\eqref{eq:seed} holds with
+\begin{equation}\label{eq:delta}
+ \delta\leq\exp\left[-Cu^{-1}\log\frac{2}{u}\right]
+\end{equation}
+for a sufficiently large constant $C$. Let $D\subseteq\mathcal V$ and
+$K_0\subseteq D^c$ satisfy $\nu(D),\nu(K_0)\geq s\geq 1$. In the hypergraph
+induced on $D^c$, let $Z$ be the union of the components at time $s_1$ that
+either meet $K_0$ or have mass at least $m$. There exists $\rho=\rho(b,u)>0$
+with $-\log\rho\leq Cb\log\frac{2}{u}$ such that, for every integer $0\leq
+h\leq\rho\sqrt{s}$,
+\begin{equation}\label{eq:exterior}
+ \mathbb P\bigl(M(D,Z)\geq ah\bigr)\geq(1-\varepsilon)^h,
+ \qquad 1-\varepsilon=e^{-\frac{ua}{4\Delta}}.
+\end{equation}
+The same conclusion holds conditionally on a history determining $D$ and
+$K_0$, provided that the base variables on hyperedges contained in
+$D^c\setminus K_0$ and the joining and tree variables on hyperedges contained
+in $D^c$ jointly retain their original product law.
+\end{lemma}
+
+\begin{proof}[Proof of \textbf{Lemma~\ref{lem:contact}}]
+Starting with $K=K_0$, we shall enlarge $K$ within $Z$. In each round we seek
+a set $X$ disjoint from $D\cup K$ for which $M(D,X)\geq a$ and $X\subseteq Z$.
+The first condition concerns the contacts with $D$. For the second, it
+suffices to join $X$ to $K$ or to put $X$ in a single component of mass at
+least $m$.
+
+\subsection{Two events in an independent configuration}\label{sec:auxiliary}
+
+Fix $K_0\subseteq K\subseteq D^c$ and put $U=D^c\setminus K$. For now, use an
+independent copy of the full base field, including the hyperedges meeting $D$
+or $K$. For $B\subseteq D^c$, let $X=X(B)$ be the union of the base clusters
+in the hypergraph induced on $U$ that meet $B\cap U$. Consider the events
+\[
+\begin{aligned}
+ L(B)={}&\{M(D,X)\geq a\}
+    \cup\{\text{an open hyperedge meets both $X$ and $D$}\},\\
+ Q(B)={}&\{B\cap K\neq\varnothing\}\cup\{\nu(X)\geq m\}\\
+ &{}\cup\{\text{an open hyperedge contained in $D^c$ meets both $X$ and $K$}\}.
+\end{aligned}
+\]
+These events are increasing both in $B$ and in the auxiliary base
+configuration.
+
+For $x\in V(L_W)\setminus D$, take the tree chosen in \textbf{Section~\ref{sec:links}}.
+Delete from it every link whose carrier meets $D$ and denote the vertex set of
+the remaining component of $x$ by $B_x$. Thus $B_x\subseteq D^c$. If a link
+was deleted, take the first deleted link on a path from $x$. Its nearer
+endpoint belongs to $B_x$. If this endpoint is in $K$, then $Q(B_x)$ holds.
+Otherwise it is in $X(B_x)$, and the carrier of the deleted link contributes
+at least $a$ to $M(D,X(B_x))$. Hence $L(B_x)$ holds.
+
+If no link was deleted, fix $b$ vertices in $B_x\cap W$. By~\eqref{eq:seed},
+except on an event of probability at most $\delta$, one of them belongs to a
+base cluster of mass at least $m$ in the full hypergraph. If $B_x$ meets $K$
+or $\nu(X(B_x))\geq m$, then $Q(B_x)$ holds. Otherwise this cluster must leave
+$U$. The first open hyperedge leaving $U$ on a path from the chosen vertex
+meets $X(B_x)$ and either meets $D$ or is contained in $D^c$ and meets $K$.
+Thus at least one of the two events holds. Applying Harris's inequality to
+their complements gives
+\begin{equation}\label{eq:alternatives}
+ \mathbb P(L(B_x)^c)\mathbb P(Q(B_x)^c)
+ \leq \mathbb P(L(B_x)^c\cap Q(B_x)^c)\leq\delta .
+\end{equation}
+Consequently, at each $x$, at least one of $L(B_x)$ and $Q(B_x)$ has
+probability at least $1-\sqrt{\delta}$.
+
+\subsection{Choosing tests with disjoint sets of carriers}\label{sec:tests}
+
+We stop if $M(D,K)\geq ah$. Otherwise we shall choose $\ell$ connected sets $B$
+in the present round, where $\ell\geq 1$ will be fixed in \textbf{Section~\ref{sec:rounds}}.
+Each such set, together with the links used to connect it, will be called a
+\emph{test}. We require $L(B)$ and $Q(B)$ each to have probability at least
+$1-\sqrt{\delta}$ in the auxiliary configuration. We also require the carriers
+of the test to avoid $D$ and to be distinct from all carriers reserved for
+earlier tests, including those chosen in the present round.
+
+Delete from $L_W$ the links whose carriers meet both $D$ and $K$. Each such
+carrier contributes at least $a$ to $M(D,K)$ and carries at most $\Delta$
+links, so fewer than $\Delta h$ links are deleted. For every link with a
+reserved carrier, forbid all vertices within distance $C_0b+2$ of either
+endpoint in $L_W$. Delete every link incident with a forbidden vertex. In
+particular, the tree of an allowed vertex cannot use a reserved carrier.
+
+Each test will use at most $C_1b$ carriers, where $C_1=2C_0+1$, and at most
+$h\ell$ tests will be chosen altogether. Since $L_W$ has maximum degree at
+most $\Delta$, at every choice the total number of deleted links is bounded by
+\[
+ \Delta h+C_2h\ell b\Delta^{C_2b}.
+\]
+Indeed, each reserved carrier gives at most $\Delta$ links, and a ball of
+radius $C_0b+2$ contains at most $1+\Delta+\cdots+\Delta^{C_0b+2}$ vertices.
+Take
+\[
+ \rho=\min\left\{1,\frac{c}{2(\Delta+C_2\ell b\Delta^{C_2b})}\right\}.
+\]
+For $h\leq\rho\sqrt{s}$ the number of deleted links is at most $\frac{c\sqrt{s}}{2}$.
+Since $\nu(K)\geq\nu(K_0)\geq s$, it follows from~\eqref{eq:separator} that a path from
+$D$ to $K$ remains.
+
+End this path at its first vertex in $K$. Its first link has a carrier meeting
+$D$. Consider the portion of the path starting just after the last link whose
+carrier meets $D$. The first vertex of this portion lies in $U$. Indeed, the
+carrier of the preceding link misses $K$, and if the vertex were in $D$, the
+next carrier would also meet $D$. At this first vertex $x$ the preceding
+carrier gives $M(D,X(B_x))\geq a$, so $L(B_x)$ is certain. At the last vertex
+$z\in K$, the event $Q(B_z)$ is certain.
+
+Let $y$ be the first vertex of this portion for which $\mathbb P(Q(B_y))\geq
+1-\sqrt{\delta}$. If $y$ is the first vertex, use its retained
+tree alone. Otherwise let $x$ be its predecessor. By~\eqref{eq:alternatives}, $\mathbb
+P(L(B_x))\geq 1-\sqrt{\delta}$. Use the two retained trees and the link $xy$,
+whose carrier misses $D$. In either case the resulting test has vertex set
+$B\subseteq D^c$, uses at most $2C_0b+1\leq C_1b$ carriers and, by
+monotonicity, satisfies
+\[
+ \mathbb P(L(B)^c)\leq\sqrt{\delta},\qquad
+ \mathbb P(Q(B)^c)\leq\sqrt{\delta}.
+\]
+Reserve these carriers and repeat until all $\ell$ tests have been chosen. The
+choices depend only on $D,K$, the previous reservations and probabilities in
+the auxiliary field. They reveal no variables of the actual configuration.
+
+\subsection{The conditional probability of a successful round}\label{sec:rounds}
+
+Before the exploration, split the joining process of each hyperedge $e$ into
+$|e|$ independent Poisson processes, one for each $x\in e$, of rate $\frac{w_e}{|e|}$
+each. Their superposition has the required law. When we use $e$ to join a set
+$X$ to $K$, we inspect only the processes indexed by $x\in e\cap X$.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+ \draw[rounded corners=14pt,fill=black!3] (0,-.47) rectangle (4.1,.47);
+ \foreach \i/\v/\lab/\mycolor in {.65/k/{K}/black,2.05/x/{X}/red!70!black,3.45/y/{U\setminus X}/teal!80!black}{
+   \fill[fill=\mycolor] (\i,0) circle (2.2pt);
+   \node[text=\mycolor,above] at (\i,.04) {$\v$};
+   \node[below] at (\i,-.53) {$\lab$};}
+ \node at (2.05,.91) {$e=\{k,x,y\}$};
+ \draw[black!35] (4.63,-1.08)--(4.63,1.08);
+ \foreach \j/\v/\mycolor/\txt in {.75/k/black/{Already in $K$},0/x/red!70!black/{Inspect in this round},-.75/y/teal!80!black/{Available in a later round}}{
+   \node[text=\mycolor] at (5.1,\j) {$\v$};
+   \draw[draw=\mycolor] (5.5,\j)--(7.75,\j);
+   \node[anchor=west,text=\mycolor] at (7.98,\j) {\txt};}
+ \foreach \p in {5.8,6.82,6.99} \draw[thick] (\p,.65)--(\p,.85);
+ \foreach \p in {6.05,6.32,7.27} \draw[thick,red!70!black] (\p,-.1)--(\p,.1);
+ \foreach \p in {5.82,6.51,7.06,7.47} \draw[thick,teal!80!black] (\p,-.85)--(\p,-.65);
+\end{tikzpicture}
+\caption{The three joining processes on a hyperedge $e$. Only the process
+indexed by $x$ is inspected when $X$ is added to $K$. If a later round reaches
+$y$, the process indexed by $y$ is still unexamined.}
+\label{fig:joining}
+\end{figure}
+
+At the beginning of a round, condition on the exploration so far. We shall
+maintain that the following variables jointly have their original product law.
+\begin{itemize}
+\item The base variables on hyperedges contained in $U$.
+\item The joining processes on hyperedges $e\subseteq D^c$ indexed by vertices of $e\cap U$.
+\item The tree variables on hyperedges contained in $D^c$ that have not been reserved as carriers.
+\end{itemize}
+This holds initially by the hypothesis of \textbf{Lemma~\ref{lem:contact}}. We
+verify its preservation below.
+
+A test has all its carriers open in the tree field with probability at least
+$\sigma=(1-e^{-ua})^{C_1b}$. Take
+\[
+ \ell=\left\lceil\sigma^{-1}\log\frac{2}{\varepsilon}\right\rceil.
+\]
+Since $1-e^{-ua}\geq u(1-e^{-a})$ and $\varepsilon\geq u(1-e^{-\frac{a}{4\Delta}})$,
+we have $\log\ell\leq Cb\log\frac{2}{u}$, and hence $-\log\rho\leq Cb\log\frac{2}{u}$ after
+increasing $C$. The tests have pairwise disjoint sets of carriers. Thus the
+probability that none has all its carriers open is at most
+$(1-\sigma)^\ell\leq\frac{\varepsilon}{2}$.
+
+Choose the first test with all carriers open and let $B$ be its vertex set.
+Explore $X=X(B)$ in the actual base field on $U$. Conditional on the choice of
+the test, $X$ has the same law as in \textbf{Section~\ref{sec:auxiliary}}, since only the
+tree field was used to make this choice. Moreover, the open carriers connect
+all vertices of $B$ in $D^c$, and each base cluster contributing to $X$ meets
+$B$. Hence $X\cup B$ lies in a single component at time $s_1$ in $D^c$.
+
+We first bound the probability that $M(D,X)<a$. In the auxiliary
+configuration, the hyperedges meeting both $X$ and $D$ have not been examined
+when $X$ is determined. On $M(D,X)<a$ their total rate is less than $a$, so
+conditionally they are all closed with probability at least $e^{-\bar t a}$.
+Consequently
+\[
+ e^{-\bar t a}\mathbb P(M(D,X)<a)\leq\mathbb P(L(B)^c)\leq\sqrt{\delta}.
+\]
+The resulting upper bound $e^{\bar t a}\sqrt{\delta}$ on the failure
+probability applies to the actual exploration because $M(D,X)$ depends only on
+$X$ for fixed $D$.
+
+If $B$ meets $K$ or $\nu(X)\geq m$, then $X\subseteq Z$. Otherwise we seek a
+joining hyperedge contained in $D^c$ that meets both $X$ and $K$. Let $J_X$ be
+the total rate of all such hyperedges and put
+\[
+ Y=\mathbf 1_{\{B\cap K=\varnothing,\ \nu(X)<m\}}\,e^{-s_0J_X}.
+\]
+In the auxiliary field the base variables on these hyperedges are independent
+of the exploration inside $U$. Thus $\mathbb E Y=\mathbb P(Q(B)^c)\leq\sqrt{\delta}$.
+
+In the actual field the processes indexed by $e\cap X$ have total rate at
+least $\frac{J_X}{\Delta}$ over the hyperedges in question. Any arrival joins $X$ to
+$K$ and gives $X\subseteq Z$. Hence the conditional probability that a join is
+needed and no arrival is found is at most
+\[
+ \mathbb E\!\left[Y^{\frac{u}{\Delta s_0}}\right]
+ \leq(\sqrt{\delta})^{\min\left\{1,\frac{u}{\Delta s_0}\right\}}.
+\]
+For $u\leq\Delta s_0$ the inequality follows from concavity, and for $u>\Delta
+s_0$ it follows from $0\leq Y\leq 1$. Since $\varepsilon\geq c_1^\prime u$ and
+$\min\left\{1,\frac{u}{\Delta s_0}\right\}\geq c_2^\prime u$ for constants $c_1^\prime,c_2^\prime>0$,
+condition~\eqref{eq:delta} gives
+\[
+ e^{\bar t a}\sqrt{\delta}
+       +(\sqrt{\delta})^{\min\left\{1,\frac{u}{\Delta s_0}\right\}}\leq\frac{\varepsilon}{2}
+\]
+for $C$ sufficiently large. Together with the bound for the tree field, this
+shows that the round succeeds with conditional probability at least
+$1-\varepsilon$.
+
+On success, replace $K$ by $K\cup X$. We have $K\cup X\subseteq Z$,
+and~\eqref{eq:contact} shows that the contact count increases by at least $a$. To
+see that the required conditional law is preserved, explore each base cluster
+by querying only hyperedges incident with an already reached vertex. Each base
+hyperedge queried in this round therefore meets $X$, so none is contained in
+the new unexplored set $U\setminus X$. A joining hyperedge queried in this
+round may still meet $U\setminus X$, but all the processes queried on it are
+indexed by vertices of $X$, as illustrated in Figure~\ref{fig:joining}.
+Finally, every tree variable queried belongs to a reserved carrier. Each query
+is determined by the preceding answers, so conditioning on this finite history
+leaves the indicated unqueried variables independent with their original laws.
+
+Stop at the first failure or when $M(D,K)\geq ah$. At most $h$ successful
+rounds are needed. Multiplying the conditional lower bounds, with success
+automatic after the threshold is reached, proves~\eqref{eq:exterior} since
+$K\subseteq Z$. \end{proof}
+
+\section{Two Applications of the Contact Estimate}\label{sec:applications}
+
+Assume~\eqref{eq:seed} and~\eqref{eq:delta}. For a set $A\subseteq W$, put
+$C_s(A)=\bigcup_{x\in A}C_s(x)$. Fix a deterministic set $A\subseteq W$ and put
+$D=C_{s_2}(A)$.
+Write $k_m(D)$ for the number of components at time $s_1$ contained in $D$ and
+having mass at least $m$.
+
+We first record what is known about the exterior of $D$ once $D$ has been exposed. For a
+fixed $D_0\supseteq
+A$, the event $D=D_0$ requires that every vertex of $D_0$ be reachable from
+$A$ inside $D_0$ at time $s_2$ and that every hyperedge meeting both $D_0$ and
+$D_0^c$ be closed up to that time. These two conditions are also sufficient.
+In particular, given $D=D_0$, all the processes on hyperedges contained in
+$D_0^c$ retain their product law. Since the crossing hyperedges are closed
+through $s_2$, the additional condition $k_m(D)\leq k$ depends only on the
+processes inside $D_0$.
+
+\subsection{Two orders of exposure}\label{sec:color}
+
+Let $S$ be a random subset of $W$ independent of the percolation. We call its vertices
+\emph{marked}. We shall use the following lemma twice. In the first application the marked
+vertices outside $D$ form the set $K_0$ in \textbf{Lemma~\ref{lem:contact}}. In the second
+we take $S=\varnothing$ and use a union of base clusters as $K_0$.
+
+\Needspace{12\baselineskip}
+\begin{lemma}\label{lem:colors}
+Let $s\geq1$ and $k\geq0$. Expose $D$, $k_m(D)$ and $S$. We may also explore base clusters
+in $D^c$. Let $\mathcal H$ be an event determined by this information. Suppose that on
+$\mathcal H$ the following hold.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em,topsep=4pt,itemsep=3pt]
+\item $\nu(D)\geq s$, $k_m(D)\leq k$ and $D\cap S=\varnothing$.
+\item The information determines a set $K_0\subseteq D^c$ with $\nu(K_0)\geq s$ for which
+the conditional hypothesis of \textbf{Lemma~\ref{lem:contact}} holds.
+\item The information guarantees that every component in $D^c$ at time $s_1$ meeting $K_0$
+contains a mark or has mass at least $m$.
+\end{enumerate}
+Then for a sufficiently large constant $C_4$,
+\[
+ \mathbb P(\mathcal H)\leq 2^{k+1}e^{\frac{a}{4\Delta}}e^{-\lambda\sqrt{s}},
+ \qquad \lambda=\exp\left[-C_4 b\log\frac{2}{u}\right].
+\]
+\end{lemma}
+
+\begin{proof}
+At time $s_1$, color every component containing a mark red. Independently color each
+remaining component of mass at least $m$ red or blue, each with probability $\frac{1}{2}$.
+Leave the other components uncolored. Let $P$ be the union of the red components. Put
+$h=\lfloor\rho\sqrt{s}\rfloor$, where $\rho$ is given by \textbf{Lemma~\ref{lem:contact}}.
+We estimate the probability of the event
+\begin{equation}\label{eq:red}
+ D\cap P=\varnothing,\qquad M(D,P)\geq\frac{ah}{2}
+\end{equation}
+by exposing the configuration in two different orders.
+
+First expose the configuration through $s_1$, the marks and the colors. If $A$
+meets $P$, then~\eqref{eq:red} is impossible. Otherwise, expose the final field
+only on hyperedges contained in $P^c$ and let $D'$ be the set reachable from
+$A$ at time $s_2$ within $P^c$. On~\eqref{eq:red} we have $D'=D$, since any
+path from $A$ meeting $P$ would put a vertex of $P$ in $D$. In this case no
+hyperedge meeting both $D'$ and $P$ can have a final arrival. Whenever
+$M(D',P)\geq \frac{ah}{2}$, these hyperedges have total rate at least $\frac{ah}{2\Delta}$
+by~\eqref{eq:contact}. Their final processes are still unexamined. It follows that
+the unconditional probability of~\eqref{eq:red} is at most
+$e^{-\frac{uah}{2\Delta}}$.
+
+For the lower bound, expose the information in the statement of the lemma and suppose that
+$\mathcal H$ occurs. Define $Z$ as in \textbf{Lemma~\ref{lem:contact}}.
+By~\eqref{eq:exterior}, conditionally on this information, $M(D,Z)\geq ah$ with
+probability at least $(1-\varepsilon)^h$. Expose
+the remaining configuration through $s_1$. Since $D$ is a union of components at time
+$s_2$, no component at time $s_1$ meets both $D$ and $D^c$. By \textup{(iii)}, each
+component in $Z$ either contains a mark or has mass at least $m$. Interchange red and blue
+on all unmarked components of mass at least $m$ in $D^c$, leaving the marked components
+red. The two
+colorings have the same probability, and the sum of the contact counts of
+their red exterior sets is at least $M(D,Z)$ by additivity. Thus with
+probability at least $\frac{1}{2}$ the red exterior components account for at least
+half of $M(D,Z)$. Independently, all the components of mass at least $m$ in
+$D$ are blue with probability $2^{-k_m(D)}\geq 2^{-k}$. Since $D$ contains no
+mark, these two choices give~\eqref{eq:red} whenever $M(D,Z)\geq ah$.
+
+Comparing the two estimates for the probability of~\eqref{eq:red} gives
+\[
+  \mathbb P(\mathcal H)\,2^{-k-1}(1-\varepsilon)^h
+  \leq e^{-\frac{uah}{2\Delta}}.
+\]
+By~\eqref{eq:exterior} and the choice of $h$, it follows that
+\[
+ \mathbb P(\mathcal H)\leq 2^{k+1}e^{-\frac{uah}{4\Delta}}
+ \leq 2^{k+1}e^{\frac{a}{4\Delta}}e^{-\lambda\sqrt{s}}.
+\]
+Indeed, since $-\log\rho\leq Cb\log\frac{2}{u}$, we can choose $C_4$ so that
+$\lambda\leq \frac{ua\rho}{4\Delta}$ for all $b\geq 1$ and $0<u\leq 1$.
+\end{proof}
+
+Put $C_3=4e^{\frac{a}{4\Delta}}$ for the two applications below.
+
+\subsection{Independent marks}\label{sec:marks}
+
+For all sufficiently large $N$, every integer $1\leq r\leq N^{\frac{3}{5}}$ and every $k\geq0$, we have
+\begin{equation}\label{eq:marks}
+ \mathbb P\bigl(\nu(D)=r,\ k_m(D)\leq k\bigr)
+ \leq C_3\,2^k\exp\bigl(8rN^{-\frac{2}{5}}-\lambda\sqrt r\bigr).
+\end{equation}
+
+Mark each vertex of $W$ independently with probability $q_N=4N^{-\frac{2}{5}}$,
+independently of the percolation.
+To prove~\eqref{eq:marks}, take $s=r$ and require that $\nu(D)=r$, $k_m(D)\leq k$,
+no mark lies in $D$ and at least $r$ marks lie in $D^c$. This defines
+$\mathcal H$ with $K_0=S\setminus D$. Each component meeting $K_0$ contains a mark. Indeed, given
+$D=D_0$ and $k_m(D)\leq k$, the marks are independent of the exterior
+processes. For $\nu(D_0)=r$ the probability of no mark in $D_0$ is
+\[
+ (1-q_N)^r\geq e^{-2q_Nr}=e^{-8rN^{-\frac{2}{5}}}
+\]
+for $N$ sufficiently large. Independently, the number of exterior marks has
+mean $\mu=q_N(N-r)\geq 2N^{\frac{3}{5}}$ and variance at most $\mu$. Since $r\leq\frac{\mu}{2}$,
+the probability of fewer than $r$ exterior marks is at most $\frac{4}{\mu}\leq \frac{1}{2}$ by
+Chebyshev's inequality. Consequently
+\[
+ \mathbb P(\mathcal H)\geq
+ \frac{1}{2} e^{-8rN^{-\frac{2}{5}}}\mathbb P\bigl(\nu(D)=r,\ k_m(D)\leq k\bigr).
+\]
+Applying \textbf{Lemma~\ref{lem:colors}} to $\mathcal H$ gives~\eqref{eq:marks}.
+
+\subsection{A second family of clusters}\label{sec:families}
+
+For deterministic sets $A,B\subseteq W$ and $s\geq 1$, let $\mathcal E(A,B,s)$
+be the event that $\nu(D)\geq s$, $B\cap D=\varnothing$ and
+\[
+ \nu(C_{s_0}(B))\geq s,\qquad
+ \nu(C_{s_0}(x))\geq m\quad\text{for every }x\in B.
+\]
+We claim that
+\begin{equation}\label{eq:separation}
+ \mathbb P\bigl(\mathcal E(A,B,s)\bigr)
+ \leq C_3\,2^{\frac{N}{m}}\exp[-\lambda\sqrt{s}].
+\end{equation}
+
+Take $S=\varnothing$ in \textbf{Lemma~\ref{lem:colors}}. Given $D=D_0$ with
+$\nu(D_0)\geq s$ and $B\subseteq D_0^c$, explore the base clusters of $B$
+inside $D_0^c$. Since all crossing hyperedges are closed through time $s_2$,
+their union is $K_0=C_{s_0}(B)$. The exploration determines the two mass
+conditions above. Every base hyperedge examined meets $K_0$, so the base
+variables on hyperedges contained in $D_0^c\setminus K_0$ retain their
+original law. The joining and tree fields throughout $D_0^c$, including on
+hyperedges crossing from $K_0$ to $D_0^c\setminus K_0$ within $D_0^c$, are
+independent of this exploration.
+
+On $\mathcal E(A,B,s)$, every component at time $s_1$ meeting $K_0$ contains a
+base cluster of mass at least $m$. Moreover, $k_m(D)\leq \frac{N}{m}$ since the total
+mass is $N$. Hence \textbf{Lemma~\ref{lem:colors}} with $\mathcal H=\mathcal E(A,B,s)$ and
+$k=\frac{N}{m}$ gives~\eqref{eq:separation}. In this application the explored clusters
+provide the initial
+target, so the factor $\exp(8rN^{-\frac{2}{5}})$ in~\eqref{eq:marks} is absent.
+
+\section{Growth of Clusters Beyond the Square-Root Scale}\label{sec:growth}
+
+Fix $t_c<t_*<t<\infty$. We shall apply~\eqref{eq:marks} repeatedly to increase the mass
+threshold in~\eqref{eq:seed} beyond $\sqrt N$. This will allow us to
+use~\eqref{eq:separation} for the last merger in \textbf{Section~\ref{sec:proof}}.
+
+Choose $u_*,\gamma\in(0,1]$ such that
+\[
+ t_*+3u_*+\sum_{j\geq1}3\gamma j^{-2}<t.
+\]
+Throughout the proof we take $\bar t=t$. For every integer $j\geq1$, put
+\begin{equation}\label{eq:scales}
+\begin{aligned}
+ u_j&=\gamma j^{-2},\qquad b_j=j^8,\qquad
+ m_j=\left\lceil\exp\left(\left(\frac{10}{9}\right)^j\right)\right\rceil,\\
+ \delta_j&=e^{-j^3},\qquad
+ \lambda_j=\exp\left[-C_4b_j\log\frac{2}{u_j}\right].
+\end{aligned}
+\end{equation}
+Let $\ell=\ell(N)$ be the largest integer such that $m_{\ell}\leq N^{\frac{3}{5}}$. For
+all sufficiently large $N$, we have
+\begin{equation}\label{eq:terminal}
+ N^{0.52}\leq m_{\ell}\leq N^{\frac{3}{5}},\qquad
+ \ell=O(\log\log N),\qquad \lambda_{\ell}=N^{-o(1)}.
+\end{equation}
+Indeed, $\log m_j=\left(\frac{10}{9}\right)^j+o(1)$ as $j\to\infty$. Since
+$m_{\ell+1}>N^{\frac{3}{5}}$, we have $\log m_{\ell}\geq(0.54-o(1))\log N$. The upper
+bound on $m_{\ell}$ gives $\ell=O(\log\log N)$, and hence
+$-\log\lambda_{\ell}=O(\ell^8\log \ell)=o(\log N)$. We shall also use
+$\lambda_j\geq\lambda_{\ell}$ for $j\leq \ell$. As $j\to\infty$, we have
+$\lambda_j=m_j^{-o(1)}$ and $m_{j+1}\leq m_j^{\frac{6}{5}}$ for all sufficiently large
+$j$.
+
+For an integer $j_0$ to be chosen in \textbf{Section~\ref{sec:start}}, put
+\[
+ t_{j_0}=t_*+3u_*,\qquad t_{j+1}=t_j+3u_j\quad(j\geq j_0).
+\]
+Write $(H_j)$ for~\eqref{eq:seed} with $(s_0,b,m,\delta)=(t_j,b_j,m_j,\delta_j)$. Thus our
+aim is to prove that for $j_0\leq j\leq \ell$ and every deterministic $A\subseteq W$ of
+size $b_j$,
+\[
+ \mathbb P\big(A\cap\mathcal L_{m_j}(t_j)=\varnothing\big)\leq\delta_j.
+\]
+For all sufficiently large $j$, condition~\eqref{eq:delta} holds with $u=u_j$ and
+$\delta=\delta_j$, since $u_j^{-1}\log\frac{2}{u_j}=O(j^2\log j)=o(j^3)$.
+
+\subsection{Bounds on the masses of clusters}\label{sec:bounds}
+
+Suppose first that $(H_j)$ holds for some $j_0\leq j<\ell$. We claim that for each $x\in W$,
+\begin{equation}\label{eq:intermediate}
+ \mathbb P\big(m_j\leq\nu(C_{t_{j+1}}(x))<m_{j+1}\big)
+ \leq f_j,\qquad f_j=\exp[-m_j^{\frac{1}{3}}].
+\end{equation}
+Apply~\eqref{eq:marks} with $A=\{x\}$, $s_0=t_j$ and $u=u_j$. If $D=C_{t_{j+1}}(x)$ has
+mass $r$ in the indicated interval, then
+$k_{m_j}(D)\leq\left\lfloor\frac{r}{m_j}\right\rfloor$, since the components counted by
+$k_{m_j}(D)$ are disjoint. Also, $r<m_{j+1}\leq N^{\frac{3}{5}}$. The two nonnegative
+terms in the exponent in~\eqref{eq:marks}, divided by $\sqrt r$, satisfy
+\[
+ \frac{(\log 2)\left\lfloor\frac{r}{m_j}\right\rfloor}{\sqrt r}
+ \leq\frac{(\log 2)\sqrt{m_{j+1}}}{m_j}
+ =O(m_j^{-\frac{2}{5}}),\qquad
+ 8\sqrt r\,N^{-\frac{2}{5}}\leq8N^{-\frac{1}{10}}.
+\]
+The first bound is at most $\frac{\lambda_j}{4}$ for all sufficiently large $j_0$, since
+$\lambda_j=m_j^{-o(1)}$. By~\eqref{eq:terminal}, the second is at most
+$\frac{\lambda_{\ell}}{4}\leq\frac{\lambda_j}{4}$ for all sufficiently large $N$.
+Summing~\eqref{eq:marks} over $r$, we obtain the upper bound
+\[
+ C_3m_{j+1}\exp\left[-\frac{\lambda_j\sqrt{m_j}}{2}\right]\leq f_j.
+\]
+The last inequality follows from $\lambda_j\sqrt{m_j}=m_j^{\frac{1}{2}-o(1)}$ and $\log
+m_{j+1}=O(\log m_j)$. This proves~\eqref{eq:intermediate} uniformly for $j_0\leq j<\ell$.
+
+We next give a bound which we shall also use at time $t_*$. Suppose that~\eqref{eq:seed}
+and~\eqref{eq:delta} hold with parameters $s_0,b,m,\delta,u$. Put $s_2=s_0+3u\leq t$ and
+let $\lambda$ be as in \textbf{Lemma~\ref{lem:colors}}. If
+$\lambda\geq16N^{-\frac{1}{10}}$, then for every deterministic set $A\subseteq W$ of size
+$v\geq1$ with $vm\leq N^{\frac{3}{5}}$,
+\begin{equation}\label{eq:missed}
+ \mathbb P\big(A\cap\mathcal L_m(s_2)=\varnothing\big)
+ \leq C_5\lambda^{-2}\exp\left[-\frac{\lambda\sqrt v}{4}\right].
+\end{equation}
+Indeed, on this event $D=C_{s_2}(A)$ is the union of at most $v$ components, each of mass
+less than $m$. Since $A\subseteq D$, we have $v\leq\nu(D)\leq vm$. Every component at time
+$s_1$ contained in $D$ lies in one of these components, so $k_m(D)=0$. For $r\leq
+N^{\frac{3}{5}}$, we have $8rN^{-\frac{2}{5}}\leq\frac{\lambda\sqrt r}{2}$.
+Thus~\eqref{eq:marks} gives
+\[
+ \mathbb P\big(A\cap\mathcal L_m(s_2)=\varnothing\big)
+ \leq C_3\sum_{r\geq v}e^{-\frac{\lambda\sqrt r}{2}}
+ \leq C_3e^{-\frac{\lambda\sqrt v}{4}}
+           \int_0^\infty e^{-\frac{\lambda\sqrt y}{4}}\,dy .
+\]
+Here we split each exponential into two equal factors, bound the first at $r=v$ and use
+the monotonicity of the second to compare the sum with the integral. The substitution
+$z=\frac{\lambda\sqrt y}{4}$ gives $32\lambda^{-2}\int_0^\infty
+ze^{-z}\,dz=32\lambda^{-2}$, proving~\eqref{eq:missed}.
+
+\subsection{Passing from an earlier scale to a later one}\label{sec:induction}
+
+For $x\in W$, let $E_j(x)$ denote the event in~\eqref{eq:intermediate}. We shall use the
+following observation twice. If $\nu(C_{t_{i+1}}(x))\geq m_i$ and none of the events
+$E_j(x)$, $i\leq j<n$, occurs, then $\nu(C_{t_n}(x))\geq m_n$. Indeed, the exclusion of
+$E_i(x)$ gives mass at least $m_{i+1}$ at time $t_{i+1}$. The mass cannot decrease, so we
+may repeat the same argument at each subsequent time.
+
+For large $n$, put $i=i(n)=\left\lfloor\frac{2\log\log n}{\log\frac{10}{9}}\right\rfloor$.
+By~\eqref{eq:scales},
+\[
+ \log m_i\asymp(\log n)^2,\qquad
+ -\log\lambda_i=O\big((\log\log n)^8\log\log\log n\big)=o(\log n).
+\]
+In particular, $\log(b_nm_i)=O((\log n)^2)$, whereas $\log
+m_n\geq\left(\frac{10}{9}\right)^n$. Hence $b_nm_i\leq m_n$ for all sufficiently large
+$n$.
+
+Suppose $j_0\leq i<n\leq \ell$ and $(H_j)$ holds for $i\leq j<n$. Fix a deterministic set
+$A\subseteq W$ of size $b_n=n^8$. We can apply~\eqref{eq:missed} at time $s_0=t_i$ with
+$u=u_i$, $m=m_i$ and $v=b_n$, since $b_nm_i\leq m_n\leq N^{\frac{3}{5}}$ and
+$\lambda_i\geq\lambda_{\ell}\geq16N^{-\frac{1}{10}}$. If $A$ meets $\mathcal
+L_{m_i}(t_{i+1})$ but misses $\mathcal L_{m_n}(t_n)$, then $E_j(x)$ occurs for some $x\in
+A$ and some $i\leq j<n$, by the preceding observation. Taking the union over all $x\in A$
+avoids conditioning on the choice of a vertex of $A\cap\mathcal L_{m_i}(t_{i+1})$.
+By~\eqref{eq:intermediate} and~\eqref{eq:missed},
+\begin{equation}\label{eq:induction}
+ \mathbb P\big(A\cap\mathcal L_{m_n}(t_n)=\varnothing\big)
+ \leq C_5\lambda_i^{-2}e^{-\frac{\lambda_i n^4}{4}}
+       +n^8\sum_{j=i}^{n-1}f_j
+ \leq e^{-n^3}.
+\end{equation}
+For the last inequality, $\lambda_i n^4=n^{4-o(1)}$ and $\lambda_i^{-2}=n^{o(1)}$.
+Moreover, $\frac{f_{j+1}}{f_j}\to0$, so $\sum_{j\geq i}f_j\leq2f_i$ for large $i$. Since
+$m_i^{\frac{1}{3}}$ grows faster than every fixed power of $n$, both terms are
+$o(e^{-n^3})$.
+
+\subsection{Starting the induction in a fixed enlargement}\label{sec:start}
+
+We now prove $(H_j)$ for the initial indices. Choose $\delta_*>0$
+satisfying~\eqref{eq:delta} with $u=u_*$. Since $\theta(t_*)>0$, it follows
+from~\eqref{eq:density} that we can choose $b_*$ so large that for every deterministic set
+$A$ of $b_*$ original vertices,
+\begin{equation}\label{eq:initial}
+ \mathbb P(A\cap I_{t_*}=\varnothing)\leq\frac{\delta_*}{3}.
+\end{equation}
+Put $\lambda_*=\exp[-C_4b_*\log\frac{2}{u_*}]$. We first choose the indices $j_0,J_0$ and
+the mass $m_*$, independently of the core $W$.
+
+Choose $j_0$ sufficiently large for the estimates in \textbf{Section~\ref{sec:bounds}} and for
+\[
+ C_5\lambda_*^{-2}e^{-\frac{\lambda_*n^4}{4}}\leq e^{-n^3}
+ \qquad(n\geq j_0).
+\]
+This is possible since $\lambda_*>0$ is fixed. We may increase $j_0$ to make $\sum_{j\geq
+j_0}f_j$ arbitrarily small. Next choose $J_0\geq j_0$ so large that $j_0\leq i(n)<n$,
+$b_nm_{i(n)}\leq m_n$ and the last inequality in~\eqref{eq:induction} hold for every
+$n>J_0$. Put $m_*=m_{J_0}$.
+
+We claim that for a fixed $R\geq L$ and all sufficiently large cores, the model in
+$F=W^{+R}$ satisfies~\eqref{eq:seed} with $(s_0,b,m,\delta)=(t_*,b_*,m_*,\delta_*)$.
+By~\eqref{eq:density}, there is an integer $M\geq m_*$ such that
+\[
+ \mathbb P\big(|T\cap I_{t_*}|<m_*\big)\leq\frac{\delta_*}{3b_*}
+\]
+for every deterministic set $T$ of $M$ original vertices. Indeed, we may take
+$\frac{m_*}{M}<\frac{\theta(t_*)}{2}$ and then use the uniform convergence
+in~\eqref{eq:density}.
+
+Consider a connected $M$-vertex set $T$ in $H$ containing $x$. By~\eqref{eq:distance},
+$T\subseteq B_G(x,LM)$. Almost surely all vertices of $T\cap I_{t_*}$ lie in the same open
+cluster at time $t_*$, by uniqueness. Finitely many open paths suffice to join them, so
+the probability that they cannot be joined inside $B_G(x,R)$ tends to zero as
+$R\to\infty$. This also holds for long-range bonds, since the finitely many vertices of
+these paths lie in some finite $G$-ball. Translating $x$ to $o$ by an automorphism
+preserving the law, we obtain only finitely many possible subsets of $B_G(o,LM)$. Hence we
+can fix $R\geq LM$ so that the probability of failure is at most $\frac{\delta_*}{3b_*}$
+for every such $x,T$.
+
+Now fix $A\subseteq W$ of size $b_*$. For each $x\in A$, choose a deterministic connected
+set $T_x$ of $M$ vertices in $H[W]$ containing $x$. Such a set exists since $H[W]$ is
+connected and $N\geq M$ for all sufficiently large cores. By~\eqref{eq:initial} and the
+two preceding bounds, except on an event of probability at most
+\[
+ \frac{\delta_*}{3}+2b_*\frac{\delta_*}{3b_*}=\delta_*,
+\]
+some $x\in A$ belongs to $I_{t_*}$, and all vertices of $T_x\cap I_{t_*}$, of which there
+are at least $m_*$, are joined to $x$ inside $B_G(x,R)\subseteq F$. Since $T_x\subseteq
+W$, these vertices all count toward $\nu(C_{t_*}(x))$. This proves the claim. The points
+of $A$ may be arbitrarily far apart, since the argument uses a separate ball about each
+point.
+
+With $R$ fixed, take $N$ sufficiently large that $\ell(N)>J_0$, $b_{J_0}m_*\leq
+N^{\frac{3}{5}}$, $\lambda_*\geq16N^{-\frac{1}{10}}$ and the estimates in
+\textbf{Sections~\ref{sec:bounds} and~\ref{sec:induction}} hold. For $j_0\leq n\leq J_0$,
+apply~\eqref{eq:missed} with $s_0=t_*$, $u=u_*$, $m=m_*$ and $v=b_n$. For every
+deterministic $A\subseteq W$ of size $b_n$, we obtain
+\[
+ \mathbb P\big(A\cap\mathcal L_{m_*}(t_{j_0})=\varnothing\big)
+ \leq C_5\lambda_*^{-2}e^{-\frac{\lambda_*n^4}{4}}\leq\delta_n.
+\]
+Since $t_n\geq t_{j_0}$ and $m_n\leq m_*$, this proves $(H_n)$ throughout this range. For
+$J_0<n\leq \ell(N)$, strong induction using~\eqref{eq:induction} proves $(H_n)$. All these
+bounds hold separately for each deterministic set $A$ of the indicated size.
+
+\section{The Proof of \texorpdfstring{Theorem~\ref{th:main}}{Theorem 1.1}}\label{sec:proof}
+
+\subsection{Merging the large components}\label{sec:merger}
+
+Fix $0<\eta<\frac{1}{4}$. At time $t_{\ell}$, call a component large if its mass is at
+least $m_{\ell}$. There are at most $K=\left\lfloor\frac{N}{m_{\ell}}\right\rfloor$ large
+components. At time $t_{\ell+1}=t_{\ell}+3u_{\ell}<t$, group two of these components
+together if they lie in the same component at time $t_{\ell+1}$. The mass of a group is
+the sum of the masses of its large components at time $t_{\ell}$.
+
+\Needspace{5\baselineskip}
+\begin{lemma}\label{lem:merge}
+With probability tending to one as $N\to\infty$, the groups cannot be partitioned into two
+families each of total mass at least $\eta N$.
+\end{lemma}
+
+\begin{proof}
+Suppose such a partition exists. Choose one vertex of $W$ from each large component at
+time $t_{\ell}$. Let $A$ and $B$ be the sets of chosen vertices in the two families,
+respectively. Then $|A|,|B|\leq K$. The set $D=C_{t_{\ell+1}}(A)$ has mass at least $\eta
+N$ and is disjoint from $B$, since no component at time $t_{\ell+1}$ contains large
+components from both families. Moreover, each component at time $t_{\ell}$ meeting $B$ has
+mass at least $m_{\ell}$, and their union has mass at least $\eta N$.
+
+Thus the event $\mathcal E(A,B,\eta N)$ of \textbf{Section~\ref{sec:families}} occurs for
+some pair $A,B\subseteq W$ of sizes at most $K$. There are at most $(N+1)^{2K}$ possible
+pairs, since each set can be listed in a fixed order and the list extended to length $K$
+with blanks. By $(H_{\ell})$, we may apply~\eqref{eq:separation} with $s_0=t_{\ell}$ and
+$u=u_{\ell}$ to each deterministic pair. By the union bound, the probability that such a
+partition exists is at most
+\begin{equation}\label{eq:merge}
+ C_3(N+1)^{2K}2^{\frac{N}{m_{\ell}}}\exp[-\lambda_{\ell}\sqrt{\eta N}].
+\end{equation}
+By~\eqref{eq:terminal}, $K\leq \frac{N}{m_{\ell}}\leq N^{0.48}$. Hence
+$2K\log(N+1)+\frac{N}{m_{\ell}}\log2=O(N^{0.48}\log N)$, whereas $\lambda_{\ell}\sqrt{\eta
+N}=N^{\frac{1}{2}-o(1)}$ for fixed $\eta$. Thus~\eqref{eq:merge} tends to zero.
+\end{proof}
+
+Let $T$ be the total mass of the large components at time $t_{\ell}$. Suppose that
+$T\geq3\eta N$ and that the partition in \textbf{Lemma~\ref{lem:merge}} does not exist. If
+some group has mass at least $\eta N$, all other groups together have mass less than $\eta
+N$. Otherwise, add the groups one at a time until their total mass first reaches $\eta N$.
+This total is less than $2\eta N$, leaving more than $\eta N$ in the remaining groups, a
+contradiction. Thus one component at time $t_{\ell+1}$ contains all but at most $\eta N$
+of the original mass $T$.
+
+\subsection{Recovering the infinite-volume density}\label{sec:recovery}
+
+We show that for every $\varepsilon>0$ there is a fixed $R$ such that for all sufficiently large cores,
+\begin{equation}\label{eq:recovery}
+ \mathbb P\left(\frac{c_1(W^{+R},t)}{|W^{+R}|}<\theta(t)-\varepsilon\right)<\varepsilon.
+\end{equation}
+Here $c_1(F,t)$ counts the vertices of the largest component of the open graph restricted
+to $F\cap I_t$. We may assume $\varepsilon<\frac{\theta(t)}{2}$. Choose
+$0<\eta<\frac{1}{12}\min\{\theta(t),\varepsilon\}$. By the continuity of $\theta$ at $t$,
+we can choose $t_c<t_*<t$ such that $\theta(t_*)>\theta(t)-\eta$. Make the choices in
+\textbf{Section~\ref{sec:growth}} with $\sum_{j\geq j_0}f_j<\eta^2$.
+
+On the event $o\in I_{t_*}$, the number of vertices joined to $o$ at time $t_*$ inside
+$B_G(o,r)$ tends to infinity as $r\to\infty$. Indeed, any prescribed finite set of
+vertices of its infinite cluster can be joined to $o$ by finitely many open paths. Thus we
+may choose a fixed $r_0$ such that
+\[
+ \mathbb P\big(o\in I_{t_*},\ |C_{t_*}^{B_G(o,r_0)}(o)|<m_{j_0}\big)<\eta^2,
+\]
+where $C_s^B(x)$ denotes the cluster of $x$ in the open graph restricted to $B$ at time
+$s$, counting only original vertices. The number of vertices $x\in W$ with
+$B_G(x,r_0)\nsubseteq W$ is $o(N)$ by the F{\o}lner property. For all other $x\in W$,
+every vertex joined to $x$ inside this ball contributes to $\nu(C_{t_*}(x))$.
+
+Consequently, by transitivity, the expected number of such interior vertices in $I_{t_*}$
+for which $\nu(C_{t_*}(x))<m_{j_0}$ is at most $\eta^2N$. Also,
+by~\eqref{eq:intermediate}, the expected number of vertices $x\in W$ for which some
+$E_j(x)$ occurs, $j_0\leq j<\ell$, is at most $N\sum_{j\geq j_0}f_j<\eta^2N$. By Markov's
+inequality, with probability at least $1-2\eta$ each of the two counts is at most $\eta
+N$.
+
+By~\eqref{eq:density}, with probability tending to one, $|W\cap
+I_{t_*}|\geq(\theta(t_*)-\eta)N$. For large $N$ the boundary layer contains at most $\eta
+N$ vertices. After discarding this layer and the two sets just counted, each remaining
+vertex of $W\cap I_{t_*}$ has mass at least $m_{j_0}$ at time $t_*$ and avoids every
+$E_j(x)$ for $j_0\leq j<\ell$. By monotonicity and the observation in
+\textbf{Section~\ref{sec:induction}}, all these vertices belong to large components at
+time $t_{\ell}$. Their number is at least
+\[
+ (\theta(t_*)-4\eta)N\geq(\theta(t)-5\eta)N.
+\]
+Since $\eta<\frac{\theta(t)}{12}$, this gives $T\geq3\eta N$.
+
+By \textbf{Lemma~\ref{lem:merge}} and the argument following it, with probability at least
+$1-2\eta-o(1)$ a single component at time $t_{\ell+1}$ contains at least
+$(\theta(t)-6\eta)N$ vertices of $W\cap I_{t_*}$. The paths in this component joining
+these vertices lie in $F=W^{+R}$ and remain open at time $t$. Since the component meets
+$I_{t_*}\subseteq I_t$, every original vertex on these paths belongs to $I_t$. Hence
+$c_1(F,t)\geq(\theta(t)-6\eta)N$. By~\eqref{eq:enlargement}, $\frac{|F|}{N}\to1$ for this
+fixed $R$. Since $6\eta<\varepsilon$ and $2\eta<\varepsilon$, the last two estimates
+give~\eqref{eq:recovery}.
+
+\subsection{Choosing the exhaustion}\label{sec:exhaustion}
+
+\begin{proof}[Proof of \textbf{Theorem~\ref{th:main}}]
+We shall make one choice of $(F_n)$ for all the times in~\eqref{eq:limits}. We include in
+the construction a family of estimates that will also be used in
+\textbf{Section~\ref{sec:critical}}.
+
+Let $\mathcal C_t(x)$ denote the cluster of $x$ in the full open graph at time $t$, with
+$\mathcal C_t(x)=\varnothing$ if $x$ is a closed site. For $k\geq1$ and a nonempty finite
+set $A$, put
+\[
+ Y_{A,k}(t)=\frac{1}{|A|}\sum_{x\in A}\mathbf 1_{\{|\mathcal C_t(x)|\geq k\}},
+ \qquad p_k(t)=\mathbb P(|\mathcal C_t(o)|\geq k).
+\]
+For fixed $k$ and $t$, apply \textbf{Lemma~\ref{lem:variance}} to the event $\{|\mathcal
+C_t(o)|\geq k\}$. It follows that $Y_{A,k}(t)\to p_k(t)$ in $L^2$ as $|A|\to\infty$,
+uniformly over $A$. Moreover, $p_k(t)\downarrow\theta(t)$ as $k\to\infty$.
+
+Fix a countable dense set $\mathcal T$ in $[0,\infty)$ containing $0$. For $t\in\mathcal T$, we require
+\[
+ Y_{F_n,k}(t)\longrightarrow p_k(t)\quad(k\geq1).
+\]
+For $t\in\mathcal T$ with $t>t_c$, we require in addition the first two convergences
+in~\eqref{eq:limits}. Enumerate all these requirements. We choose $F_n$ so that the
+probability that any of the first $n$ quantities differs from its limit by more than
+$2^{-n}$ is at most $2^{-n}$.
+
+To see that this is possible, put $\xi=\frac{2^{-n}}{4n}$. For each of the finitely many
+lower bounds on $c_1$ use~\eqref{eq:recovery} with error $\xi$. Let $R$ be the maximum of
+$L$ and all the radii so obtained. For each of these radii $R'\leq R$, we have
+\[
+ c_1(W^{+R},t)\geq c_1(W^{+R'},t)
+ \quad\text{and}\quad
+ \frac{|W^{+R'}|}{|W^{+R}|}\longrightarrow1
+\]
+by inclusion and~\eqref{eq:enlargement}. Thus for all sufficiently large cores the error
+in each lower bound is at most $2\xi$ except on an event of probability at most $\xi$. For
+the upper bounds use $c_1(F,t)\leq|F\cap I_t|$ and~\eqref{eq:density}. The $L^2$ estimates
+for the remaining quantities give error at most $\xi$ with failure probability at most
+$\xi$ each. The desired probability bound now follows by the union bound.
+
+Set $F_0=\varnothing$. Choose $r$ so that $F_{n-1}\cup B_G(o,n)\subseteq B_G(o,r)$. For
+this fixed $r$, only $o(N)$ vertices of $W$ are within distance $r$ of $V\setminus W$.
+Thus we can choose the core above large enough that $W$ contains a ball of radius $r$ and
+$\frac{|\partial_G W^{+R}|}{|W^{+R}|}\leq2^{-n}$. Take $F_n$ to be a translate of $W^{+R}$
+sending the center of this ball to $o$. The translating automorphism is chosen from the
+group preserving the law. Hence the probability bounds are unchanged.
+By~\eqref{eq:enlargement} and the connectivity of $G[W^{+R}]$, we obtain a connected
+F{\o}lner exhaustion. All the choices are deterministic.
+
+By the first Borel--Cantelli lemma, all the required convergences hold on a single event
+of probability one. In the common coupling, $I_t$ increases with $t$ and open paths remain
+open. Thus both $|F_n\cap I_t|$ and $c_1(F_n,t)$ are nondecreasing in $t$. Approximating
+$t>t_c$ from both sides by times in $\mathcal T$ and using the continuity of $\theta$
+gives the first two limits in~\eqref{eq:limits} simultaneously for all such $t$. Finally,
+\[
+ 0\leq c_2(F_n,t)\leq |F_n\cap I_t|-c_1(F_n,t).
+\]
+Dividing by $|F_n|$ and using $\theta(t)>0$ proves the last assertion.
+\end{proof}
+
+\section{A Finite-Graph Characterization of Critical Nonpercolation}\label{sec:critical}
+
+Assume $0<t_c<\infty$. We use the exhaustion chosen in the proof of
+\textbf{Theorem~\ref{th:main}}. We now consider all components of the open graph induced
+by a nonempty finite set $A$, including those disjoint from $I_t$. In the long-range model
+we keep all open bonds with both ends in $A$. In the site model we discard closed sites.
+Write $L_1(A,t)\geq L_2(A,t)\geq\cdots$ for the orders of the resulting components,
+appending zeros when necessary.
+
+Choose two vertices of $A$ independently and uniformly, independently of the percolation.
+Let $\pi_A(t)$ be the probability that an open path in $A$ joins them at time $t$. In the
+site model both sampled sites must be open, even if they coincide. Put
+$\pi_n(t)=\pi_{F_n}(t)$ and $X_n(t)=\frac{L_1(F_n,t)}{|F_n|}$.
+
+\Needspace{13\baselineskip}
+\begin{theorem}\label{th:critical}
+The following assertions are equivalent.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em,itemsep=3pt,topsep=4pt]
+\item $\theta(t_c)=0$.
+\item Almost surely,
+\begin{equation}\label{eq:uniform}
+ \sup_{t\geq0}\left|X_n(t)-\theta(t)\right|\longrightarrow0,\qquad
+ \sup_{t\geq0}\frac{L_2(F_n,t)}{|F_n|}\longrightarrow0.
+\end{equation}
+\item For every deterministic sequence $s_n>t_c$ decreasing to $t_c$, we have
+$X_n(s_n)\to0$ in probability.
+\item For every such sequence, $\pi_n(s_n)\to0$.
+\end{enumerate}
+Here the sequences in \textup{(iii)} and \textup{(iv)} may be nonincreasing.
+\end{theorem}
+
+\subsection{The two largest components}\label{sec:largest}
+
+We first give an estimate for an arbitrary nonempty finite set $A$. For fixed $t$, write
+$d_i=L_i(A,t)$ and $x_i=\frac{d_i}{|A|}$. Conditional on the open graph in $A$, the
+probability that both sampled vertices lie in the same component is $\sum_i x_i^2$. We use
+the following two bounds, both obtained by separating the components of order at least $k$
+from the remaining ones.
+
+\Needspace{6\baselineskip}
+\begin{lemma}\label{lem:mass}
+For every positive integer $k$,
+\begin{equation}\label{eq:components}
+ x_1+x_2\leq Y_{A,k}(t)+\frac{2k}{|A|},\qquad
+ \sum_i x_i^2\leq Y_{A,k}(t)^2+\frac{k}{|A|}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+If $d_i\geq k$, all vertices of the corresponding component have full cluster size at
+least $k$. Hence $\sum_{d_i\geq k}x_i\leq Y_{A,k}(t)$. Among the two largest components
+those of order less than $k$ contribute at most $\frac{2k}{|A|}$ to $x_1+x_2$. For the
+second bound, use
+\[
+ \sum_{d_i\geq k}x_i^2\leq\left(\sum_{d_i\geq k}x_i\right)^2,
+ \qquad
+ \sum_{d_i<k}x_i^2\leq\frac{k}{|A|}\sum_{d_i<k}x_i
+ \leq\frac{k}{|A|}.\qedhere
+\]
+\end{proof}
+
+\begin{proof}[Proof of \textbf{Theorem~\ref{th:critical}}]
+Put $Z_n(t)=\frac{L_1(F_n,t)+L_2(F_n,t)}{|F_n|}$. For every $t\in\mathcal T$, by the
+choice of $F_n$ and~\eqref{eq:components}, almost surely
+\[
+ \limsup_{n\to\infty}Z_n(t)\leq p_k(t)\qquad(k\geq1).
+\]
+Letting $k\to\infty$ gives the upper bound $\theta(t)$. If $t>t_c$, then
+$X_n(t)\geq\frac{c_1(F_n,t)}{|F_n|}$, so~\eqref{eq:limits} gives the matching lower bound.
+For $t<t_c$ it follows from $X_n(t)\geq0$. Thus $X_n(t)$ and $Z_n(t)$ both tend to
+$\theta(t)$ on $\mathcal T\setminus\{t_c\}$, and also at $t_c$ if \textup{(i)} holds and
+$t_c\in\mathcal T$.
+
+Both $X_n$ and $Z_n$ are nondecreasing. Indeed, the vertices of the two largest components
+at an earlier time lie in at most two components at a later time. Thus the two
+convergences hold simultaneously at every continuity point of $\theta$ by approximation
+from $\mathcal T$. In particular they hold for every $t>t_c$, whether or not \textup{(i)}
+holds.
+
+We also have $\theta(t)\uparrow1$ as $t\to\infty$. Indeed, fix $s>t_c$. Almost surely
+there is a finite path in the support from $o$ to $I_s$, and every edge or site of this
+path eventually opens.
+
+Suppose \textup{(i)} holds. Then $\theta$ is continuous on $[0,\infty)$. Given
+$\varepsilon>0$, choose $T$ with $\theta(T)>1-\varepsilon$. Partition $[0,T]$ into
+finitely many intervals on each of which the oscillation of $\theta$ is less than
+$\varepsilon$. Once the errors at the endpoints are less than $\varepsilon$, monotonicity
+bounds the errors on $[0,T]$ by $2\varepsilon$. The same bound holds on $[T,\infty)$ since
+both functions take values in $[0,1]$. Thus $X_n$ and $Z_n$ converge uniformly to
+$\theta$. Subtracting the two limits proves \textup{(ii)}.
+
+Conversely, suppose \textup{(ii)} holds. Almost surely none of the clocks rings at the
+fixed time $t_c$. Since the open graph in each $F_n$ depends on only finitely many clocks,
+every $X_n$ is continuous at $t_c$ on this event. By uniform convergence, $\theta$ is
+continuous at $t_c$. As $\theta(t)=0$ for $t<t_c$, it follows that $\theta(t_c)=0$. In
+particular, if $s_n\downarrow t_c$, then $\theta(s_n)\to0$ and~\eqref{eq:uniform} gives
+$X_n(s_n)\to0$ almost surely. This proves \textup{(iii)}.
+
+Since $x_1^2\leq\sum_i x_i^2\leq x_1\sum_i x_i\leq x_1$, taking $A=F_n$ gives
+\begin{equation}\label{eq:sampling}
+ \mathbb E[X_n(t)^2]\leq\pi_n(t)
+ =\mathbb E\!\left[\sum_i\frac{L_i(F_n,t)^2}{|F_n|^2}\right]
+ \leq\mathbb E[X_n(t)].
+\end{equation}
+As $0\leq X_n(t)\leq1$, this proves the equivalence of \textup{(iii)} and \textup{(iv)}.
+
+Finally, let $r_j=t_c+\frac{1}{j}$. We have already proved that $X_n(r_j)\to\theta(r_j)$
+almost surely for every $j$. Choose strictly increasing deterministic integers $n_j$ so
+that
+\[
+ \mathbb P\left(\sup_{n\geq n_j}|X_n(r_j)-\theta(r_j)|>\frac{1}{j}\right)\leq 2^{-j}.
+\]
+Put $s_n=r_j$ for $n_j\leq n<n_{j+1}$ and $s_n=r_1$ for $n<n_1$. By the Borel--Cantelli
+lemma and right continuity, $X_n(s_n)\to\theta(t_c)$ almost surely. Thus \textup{(iii)}
+implies \textup{(i)}.
+\end{proof}
+
+In particular, if $\theta(t_c)=0$, then on the event in~\eqref{eq:uniform} both largest
+components have order $o(|F_n|)$ whenever $t_n\to t_c$, even if the times $t_n$ are chosen
+after observing the configuration. For a summable translation-invariant bond kernel on a
+lattice, we may take the subgroup generated by its support as the vertex set. When this
+subgroup has rank at least two, the critical nonpercolation statement in~\cite{QLY} is
+precisely the additional hypothesis in \textbf{Theorem~\ref{th:critical}}\textup{(i)}.
+
+\subsection{The critical jump in terms of finite graphs}\label{sec:jump}
+
+We next express $\theta(t_c)$ in terms of the probabilities $\pi_A(t)$ without specifying
+either $t_c$ or the exhaustion. Put
+\[
+ P(t)=\lim_{n\to\infty}\sup_{\substack{A\subseteq V,\ n\leq |A|<\infty\\ G[A]\ \mathrm{connected}}}\pi_A(t),
+ \qquad
+ \sigma(z)=\inf\{t>0:P(t)>z\}\quad(0\leq z<1).
+\]
+The limit exists since the suprema are nonincreasing in $n$. Also $P$ is nondecreasing in $t$.
+
+\begin{proposition}\label{pr:jump}
+We have
+\begin{equation}\label{eq:supremum}
+ P(t)\leq\theta(t)^2\quad(t\geq0),\qquad
+ P(t)=\lim_{n\to\infty}\pi_n(t)=\theta(t)^2\quad(t\neq t_c).
+\end{equation}
+Consequently $\sigma(0)=t_c$ and
+\begin{equation}\label{eq:jump}
+ \theta(t_c)^2=\sup\bigl(\{0\}\cup\{z\in(0,1):\sigma(z)=\sigma(0)\}\bigr).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+By~\eqref{eq:components}, $\pi_A(t)\leq\mathbb E[Y_{A,k}(t)^2]+\frac{k}{|A|}$. For fixed
+$k$ and $t$, the first term tends to $p_k(t)^2$ uniformly over $A$ as $|A|\to\infty$, by
+\textbf{Lemma~\ref{lem:variance}}. Thus $P(t)\leq p_k(t)^2$ for each $k$. Letting
+$k\to\infty$ gives $P(t)\leq\theta(t)^2$, with equality when $t<t_c$ since $P(t)\geq0$.
+
+Since $G[F_n]$ is connected and $|F_n|\to\infty$, we have
+$\limsup_{n\to\infty}\pi_n(t)\leq P(t)$. For $t\neq t_c$, we proved above that
+$X_n(t)\to\theta(t)$ almost surely. By~\eqref{eq:sampling} and bounded convergence,
+\[
+ \liminf_{n\to\infty}\pi_n(t)
+ \geq\lim_{n\to\infty}\mathbb E[X_n(t)^2]=\theta(t)^2.
+\]
+This proves~\eqref{eq:supremum}. Hence $\sigma(0)=t_c$ and, by right continuity,
+$P(t_c+)=\theta(t_c)^2$. For $0<z<\theta(t_c)^2$ we have $P(t)>z$ for every $t>t_c$, so
+$\sigma(z)=t_c$. For $\theta(t_c)^2<z<1$, there exists $t>t_c$ with $P(t)<z$, so
+$\sigma(z)\geq t>t_c$. These two implications prove~\eqref{eq:jump}.
+\end{proof}
+
+It follows that $\theta(t_c)=0$ if and only if $\sigma(z)>\sigma(0)$ for every $0<z<1$.
+This criterion involves only connection probabilities in finite graphs, with the supremum
+in the definition of $P(t)$ taken over connected sets of arbitrarily large order.
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of
+Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof
+strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and
+addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{7}
+\bibitem{NekrashevychPete} V.~Nekrashevych and G.~Pete, \emph{Scale-invariant groups}, \href{https://arxiv.org/abs/0811.0220}{arXiv:0811.0220}.
+\bibitem{MorenoKomjathy} Y.~Moreno Alonso and J.~Komj\'athy, \emph{From local giants to locality in long-range percolation}, \href{https://arxiv.org/abs/2607.18011v2}{arXiv:2607.18011v2}.
+\bibitem{DiskinEtAl} S.~Diskin, P.~Easo, R.~Ramanan Radhakrishnan, B.~Sudakov and V.~Tassion, \emph{Supercritical sharpness of percolation}, \href{https://arxiv.org/abs/2603.03257}{arXiv:2603.03257}.
+\bibitem{Monch} C.~M\"onch, \emph{Exterior contact exploration for long-range percolation clusters}, \href{https://arxiv.org/abs/2612.17574}{arXiv:2612.17574}.
+\bibitem{TesseraTointon} R.~Tessera and M.~Tointon, \emph{Sharp relations between volume growth, isoperimetry and escape probability in vertex-transitive graphs}, \href{https://arxiv.org/abs/2001.01467}{arXiv:2001.01467}.
+\bibitem{BurtonKeane} R.~M.~Burton and M.~Keane, \href{https://sites.math.northwestern.edu/~auffing/papers/BurtonKeane.pdf}{\emph{Density and uniqueness in percolation}}, Comm. Math. Phys. \textbf{121} (1989), 501--505.
+\bibitem{QLY} C.~Qiao, Z.~Lu and Q.~Ying, \emph{No percolation at criticality for summable kernels whose support has rank at least two}, manuscript.
+\end{thebibliography}
+\end{document}
